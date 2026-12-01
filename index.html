@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2039">
+<meta name="description" content="แผนทริปญี่ปุ่นฤดูหนาว 12–17 มกราคม 2027 จากฟูจิถึงโตเกียวและ GALA Yuzawa">
+<title>JAPAN TRIP 2027</title>
+<link rel="stylesheet" href="./app.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="./data.js" defer></script>
+<script src="./photos.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap navbar"><a href="#home" class="brand"><span aria-hidden="true">❄</span> JAPAN TRIP <b>2027</b></a><nav aria-label="เมนูหลัก"><a href="#daily">แผนรายวัน</a><a href="#bookings">การจอง</a><a href="#checklist">เตรียมตัว</a></nav></div></header>
+<main class="wrap" id="home">
+<section class="hero" aria-labelledby="trip-title">
+<div class="hero-photo" id="hero-photo"></div>
+<div class="hero-content"><p class="eyebrow"><span></span> 12–17 JANUARY 2027</p><h1 id="trip-title">JAPAN<br>TRIP <em>2027</em></h1><p>จากฟูจิ สู่โตเกียวและหิมะที่ยูซาวะ</p><div class="hero-actions"><a class="button solid" href="#daily">ดูไทม์ไลน์</a><button class="button glass" id="share" type="button">แชร์แผน</button><button class="button glass" id="print" type="button">พิมพ์แผน</button></div><span id="share-status" role="status"></span></div>
+</section>
+<div class="overview">
+ <div><small>วันเดินทาง</small><strong>12–17 ม.ค. 2027</strong></div>
+ <div><small>ระยะเวลา</small><strong>6 วัน · โรงแรม 4 คืน</strong></div>
+ <div><small>ปลายทางหลัก</small><strong>ฟูจิ · โตเกียว · ยูซาวะ</strong></div>
+</div>
+<section id="daily" class="section">
+<div class="section-head"><div><h2>แผนเที่ยวรายวัน</h2><p>เวลาในแผนเป็นเวลาท้องถิ่น</p></div></div>
+<div id="day-picker" class="day-grid" aria-label="เลือกวันเดินทาง"></div>
+<article id="day-panel" class="day-panel"></article>
+</section>
+<section id="print-days" aria-label="ไทม์ไลน์ทุกวันสำหรับพิมพ์"></section>
+<section id="bookings" class="section"><div class="section-head"><div><h2>เที่ยวบินและโรงแรม</h2><p>เที่ยวบินและที่พักตามแผนเดินทาง</p></div></div>
+<div class="info-grid">
+ <article class="sheet ticket"><p class="eyebrow">ZIPAIR ZG52 · 12–13 ม.ค.</p><h3>กรุงเทพฯ → นาริตะ</h3><div class="flight-times"><strong>23:45 <small>BKK</small></strong><span>✈</span><strong>07:30 <small>NRT · วันถัดไป</small></strong></div><p>ตามตั๋วเดิม · 5 ชม. 45 นาที</p></article>
+ <article class="sheet ticket"><p class="eyebrow">ZIPAIR ZG51 · 17 ม.ค.</p><h3>นาริตะ → กรุงเทพฯ</h3><div class="flight-times"><strong>17:00 <small>NRT</small></strong><span>✈</span><strong>22:15 <small>BKK</small></strong></div><p>ตามตั๋วเดิม · 7 ชม. 15 นาที</p></article>
+ <article class="sheet"><span class="state pending">ต้องแก้ใบจองเดิม</span><h3>Fujikawaguchiko Resort Hotel</h3><p>แผนใหม่ <strong>13–14 ม.ค.</strong> · แผนเดิม 13–15 ม.ค.</p><p>4902-2 Funatsu, Fujikawaguchiko, Yamanashi</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Fuji+Kawaguchiko+Resort+Hotel+4902-2+Funatsu" target="_blank" rel="noopener">Google Maps</a></article>
+ <article class="sheet"><span class="state pending">ต้องตรวจการพักต่อเนื่อง</span><h3>Hotel LiVEMAX Ueno-Ekimae</h3><p>แผนใหม่ <strong>14–17 ม.ค.</strong> · เพิ่มคืน 14 ม.ค. และยืนยันว่าจองครบทุกคืนตามแผน</p><p>4-12-2 Higashi-Ueno, Taito, Tokyo</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+LiVEMAX+Ueno+Ekimae+4-12-2+Higashi-Ueno" target="_blank" rel="noopener">Google Maps</a></article>
+</div></section>
+<section id="backup" class="section"><div class="section-head"><div><h2>แผนสำรอง</h2><p>ใช้เมื่อสมาชิกตกลงเปลี่ยนแผน หรือกิจกรรมหลักได้รับผลกระทบจากอากาศ</p></div></div><div id="backups" class="backup-grid"></div></section>
+<section id="checklist" class="section"><div class="section-head"><div><h2>การจองและเตรียมตัว</h2><p>เช็กลิสต์นี้บันทึกในเบราว์เซอร์</p></div><span id="check-count" class="state"></span></div><div id="checks" class="sheet checks"></div></section>
+<section id="references" class="section references"><h2>ข้อมูลทางการ</h2><div id="sources"></div><details><summary>เครดิตภาพถ่าย</summary><ul id="credits"></ul></details></section>
+
+</main>
+<footer class="wrap footer"><strong>JAPAN TRIP 2027</strong><a href="#home">กลับด้านบน</a></footer>
+</body></html>
