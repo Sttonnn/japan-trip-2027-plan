@@ -24,11 +24,18 @@ function figure(key, eager=false, cls='') {
   return '<figure class="' + cls + '">' + image(key,eager) + (meta ? '<a class="photo-credit" href="' +
     safe(meta[2]) + '" target="_blank" rel="noopener">' + (key==='hoto'?'ภาพตัวอย่างอาหาร · เครดิต':'เครดิตภาพ') + '</a>' : '') + '</figure>';
 }
-if (photos.winter) byId('hero-photo').innerHTML = image('winter',true) +
-  '<figcaption>ทะเลสาบคาวากุจิโกะ <a href="'+safe(photos.winter[2])+'" target="_blank" rel="noopener">เครดิตภาพ</a></figcaption>';
-byId('day-picker').innerHTML = days.map(day=>'<button type="button" class="day-card" data-date="' + day.d +
-  '" aria-pressed="false"><span class="day-date"><strong>' + day.d + '</strong><small>ม.ค.</small></span><span class="day-name">'+
-  '<span class="date-weekday">' + safe(day.weekday) + '</span><span>' + safe(day.name) + '</span></span></button>').join('');
+for (const [element,key,label] of [
+  ['hero-photo','winter','คาวากุจิโกะ'],['hero-tokyo','crossing','โตเกียว'],['hero-snow','gala','ยูซาวะ']
+]) {
+  const meta=photos[key];
+  byId(element).innerHTML=image(key,true)+(meta ? '<figcaption>'+safe(label)+
+    ' <a href="'+safe(meta[2])+'" target="_blank" rel="noopener" aria-label="เครดิตภาพ '+safe(label)+'">เครดิต</a></figcaption>' : '');
+}
+const dailyNames=['ออกเดินทาง','คาวากุจิโกะ','เที่ยวโตเกียว','สวนสัตว์และหอคอย','เล่นหิมะ','บินกลับไทย'];
+byId('day-picker').innerHTML = days.map((day,index)=>'<button type="button" class="day-card" data-date="' + day.d +
+  '" aria-pressed="false"><span class="day-thumb">'+image(day.cover)+'</span><span class="day-name">'+
+  '<span class="date-weekday">'+ day.d +' ม.ค. · ' + safe(day.weekday) + '</span><strong>' +
+  dailyNames[index] + '</strong></span></button>').join('');
 byId('day-picker').addEventListener('click',event=>{
   const day = findDay(event.target.closest('[data-date]')?.dataset.date);
   if (!day) return;
