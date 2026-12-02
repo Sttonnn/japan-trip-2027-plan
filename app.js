@@ -155,7 +155,6 @@ function countChecks(){
   let completed=0;
   let total=0;
   let nextGroup;
-  let nextItem;
   for (const section of checkSections){
     const inputs=[...section.querySelectorAll('[data-check]')];
     const checked=inputs.filter(input=>input.checked).length;
@@ -164,7 +163,6 @@ function countChecks(){
     section.classList.toggle('is-complete',complete);
     if (checked<inputs.length && nextGroup===undefined) {
       nextGroup=Number(section.dataset.group);
-      nextItem=inputs.find(input=>!input.checked).nextElementSibling.textContent;
     }
     for (const input of inputs) {
       const row=input.closest('.check-row');
@@ -181,12 +179,6 @@ function countChecks(){
   const progress=byId('check-progress');
   progress.max=total || 1;
   progress.value=completed;
-  byId('home-check-count').textContent=completed+'/'+total;
-  const homeProgress=byId('home-check-progress');
-  homeProgress.max=total || 1;
-  homeProgress.value=completed;
-  byId('home-next-group').textContent=nextGroup===undefined ? 'เช็กลิสต์' : groups[nextGroup].title;
-  byId('home-next-item').textContent=nextItem ?? (total ? 'ทำครบทุกข้อแล้ว' : 'ยังไม่มีรายการ');
   checkSections.forEach((section,index)=>section.classList.toggle('next-group',index===nextGroup));
   const focusButton=byId('check-focus');
   focusButton.hidden=nextGroup===undefined;
