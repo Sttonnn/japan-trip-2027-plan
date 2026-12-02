@@ -104,38 +104,130 @@ byId('backups').innerHTML=backups.map(([key,description])=>'<article class="shee
   (key==='teamlab'?'teamLab · รอเลือกสาขา':safe(points[key][0])) + '</h3><p>' + safe(description) +
   '</p>' + (key==='teamlab'?link(maps('teamLab Tokyo'),'ค้นหา teamLab ใน Tokyo'):link(maps(points[key][1]),'Google Maps')) + '</article>').join('');
 const checklist = readLocal(checksKey,{'0-1':true});
-const totalChecks = checkGroups.reduce((total,group)=>total+group.items.length,0);
+const editsKey = 'japan-trip-27-checklist-edits';
+const savedEdits = readLocal(editsKey,{});
+const hiddenDefaults = new Set(Array.isArray(savedEdits.hidden) ? savedEdits.hidden : []);
+const additions = savedEdits.additions || {};
 const pendingOnly = byId('pending-only');
-byId('checks').innerHTML=checkGroups.map((group,groupIndex)=>{
-  const rows=group.items.map((item,itemIndex)=>{
-    const id=groupIndex+'-'+itemIndex;
-    return '<label><input type="checkbox" data-check="'+id+'" '+(checklist[id]?'checked':'')+
-      '><span>'+safe(item)+'</span></label>';
-  }).join('');
-  return '<details class="sheet checklist-group"'+(groupIndex===0?' open':'')+'><summary><span><strong>'+
-    safe(group.title)+'</strong><small>กำหนด '+safe(group.due)+'</small></span><span class="group-count"></span></summary>'+
-    '<div class="check-items">'+rows+'</div></details>';
-}).join('');
-function countChecks(){
-  let completed = 0;
-  for (const section of byId('checks').querySelectorAll('.checklist-group')) {
-    const inputs = [...section.querySelectorAll('input')];
-    const checked = inputs.filter(input=>input.checked).length;
-    section.querySelector('.group-count').textContent=checked+'/'+inputs.length;
-    section.hidden = pendingOnly.checked && checked===inputs.length;
-    for (const input of inputs) input.closest('label').hidden = pendingOnly.checked && input.checked;
-    completed += checked;
-  }
-  byId('check-count').textContent=completed+'/'+totalChecks;
-  byId('check-progress').value=completed;
+const checksPanel = byId('checks');
+let lastRemoved;
+const groups = checkGroups.map((group,index)=>({
+  ...group,
+  defaults:group.items.map((title,position)=>({id:index+'-'+position,title}))
+}));
+checksPanel.innerHTML=groups.map((group,index)=>
+  '<details class="sheet checklist-group" data-group="'+index+'"'+(index===0?' open':'')+'><summary><span><strong>'+
+  safe(group.title)+'</strong><small>กำหนด '+safe(group.due)+'</small></span><span class="group-count"></span></summary>'+
+  '<div class="check-items"></div><form class="check-add"><label class="visually-hidden" for="new-check-'+index+
+  '">รายการใหม่ในหมวด'+safe(group.title)+'</label><input id="new-check-'+index+
+  '" name="title" placeholder="พิมพ์รายการใหม่" maxlength="200" required><button type="submit">เพิ่ม</button></form>'+
+  '<div class="check-feedback"><span role="status"></span><button class="check-undo" type="button" hidden>ย้อนการลบ</button></div></details>'
+).join('');
+
+function listItems(index){
+  return [...groups[index].defaults.filter(item=>!hiddenDefaults.has(item.id)),...(additions[index] || [])];
 }
+
+function renderCheckItems(index,section){
+  const items=listItems(index);
+  section.querySelector('.check-items').innerHTML=items.map(({id,title})=>
+    '<div class="check-row"><label><input type="checkbox" data-check="'+safe(id)+'" '+(checklist[id]?'checked':'')+
+    '><span>'+safe(title)+'</span></label><button class="check-remove" type="button" data-remove="'+safe(id)+
+    '" aria-label="ลบ '+safe(title)+'">ลบ</button></div>'
+  ).join('')+'<p class="check-empty muted" hidden></p>';
+}
+const checkSections = [...checksPanel.querySelectorAll('.checklist-group')];
+checkSections.forEach((section,index)=>renderCheckItems(index,section));
+
+function countChecks(){
+  let completed=0;
+  let total=0;
+  for (const section of checkSections){
+    const inputs=[...section.querySelectorAll('[data-check]')];
+    const checked=inputs.filter(input=>input.checked).length;
+    section.querySelector('.group-count').textContent=checked+'/'+inputs.length;
+    for (const input of inputs) input.closest('.check-row').hidden=pendingOnly.checked && input.checked;
+    const empty=section.querySelector('.check-empty');
+    empty.hidden=inputs.length>0 && (!pendingOnly.checked || checked<inputs.length);
+    empty.textContent=inputs.length ? 'ทำครบทุกข้อในหมวดนี้แล้ว' : 'ยังไม่มีรายการในหมวดนี้';
+    total+=inputs.length;
+    completed+=checked;
+  }
+  byId('check-count').textContent=completed+'/'+total;
+  const progress=byId('check-progress');
+  progress.max=total || 1;
+  progress.value=completed;
+}
+
+function saveChecklistEdits(){
+  return writeLocal(editsKey,{hidden:[...hiddenDefaults],additions});
+}
+
+function announceEdit(section,message){
+  const saved=saveChecklistEdits();
+  section.querySelector('[role="status"]').textContent=message+
+    (saved?'':' · เบราว์เซอร์บันทึกไม่ได้');
+  checkSections.forEach((item,index)=>{
+    item.querySelector('.check-undo').hidden=lastRemoved?.group!==index;
+  });
+}
+
 pendingOnly.addEventListener('change',countChecks);
-byId('checks').addEventListener('change',event=>{
+checksPanel.addEventListener('change',event=>{
   const id=event.target.dataset.check;
   if(id===undefined)return;
   checklist[id]=event.target.checked;
   writeLocal(checksKey,checklist);
   countChecks();
+});
+
+checksPanel.addEventListener('submit',event=>{
+  const form=event.target.closest('.check-add');
+  if(!form)return;
+  event.preventDefault();
+  const input=form.elements.title;
+  const title=input.value.trim();
+  if(!title)return;
+  const section=form.closest('[data-group]');
+  const index=Number(section.dataset.group);
+  additions[index] ||= [];
+  additions[index].push({id:'custom-'+crypto.randomUUID(),title});
+  form.reset();
+  renderCheckItems(index,section);
+  countChecks();
+  announceEdit(section,'เพิ่มรายการแล้ว');
+  input.focus();
+});
+
+checksPanel.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  const section=button.closest('[data-group]');
+  if(!section)return;
+  const index=Number(section.dataset.group);
+  const id=button.dataset.remove;
+  if(id!==undefined){
+    const added=additions[index] || [];
+    const position=added.findIndex(item=>item.id===id);
+    const item=position<0 ? groups[index].defaults.find(entry=>entry.id===id) : added[position];
+    if(!item)return;
+    if(position<0)hiddenDefaults.add(id);
+    else added.splice(position,1);
+    lastRemoved={group:index,item,position};
+    renderCheckItems(index,section);
+    countChecks();
+    announceEdit(section,'ลบรายการแล้ว');
+    section.querySelector('.check-undo').focus();
+  }else if(button.matches('.check-undo') && lastRemoved?.group===index){
+    const {item,position}=lastRemoved;
+    if(position<0)hiddenDefaults.delete(item.id);
+    else additions[index].splice(position,0,item);
+    lastRemoved=undefined;
+    renderCheckItems(index,section);
+    countChecks();
+    announceEdit(section,'คืนรายการแล้ว');
+    section.querySelector('.check-add input').focus();
+  }
 });
 
 byId('sources').innerHTML=sources.map(([title,url])=>link(url,title)).join(' ');
