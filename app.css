@@ -292,3 +292,33 @@ h1 em{display:block;color:#177780}
  .hero .eyebrow{background:#fff;color:#222;padding:0}
  h1,h1 em{color:#111;font-size:25pt}
 }
+
+/* A mid-tone backdrop brings out the photographs and separates the day panels. */
+@media screen{
+ :root{--paper:#c5dae3;--white:#e6f0f3;--line:#a8c3cd;--ink:#173542;--muted:#365765}
+ body{background:linear-gradient(155deg,#c0d7e2 0%,#d4e4e8 52%,#bed5db 100%);background-attachment:fixed}
+ .top{background:#234952;border-color:#345e68;color:#f4f9fa}
+ .brand,.brand b{color:#f4f9fa}
+ .brand span{background:#ffc394}
+ nav a:last-child{background:#38626a;border-color:#7eaaa9;color:#f1faf8}
+ .hero-content{padding:18px;background:#a9cbd1;border:1px solid #97bdc5;border-radius:14px}
+ .hero .eyebrow{background:#cce4e5;color:#205661}
+ .hero-tool{background:#d6e8ec;border-color:#9fbfc8}
+ .hero-tool:hover{background:#c6dfe3}
+ .day-card{background:#dcebef;border-color:#a2bec8}
+ .day-card:hover{background:#c9e3e5}
+ .day-card[aria-pressed=true]{background:#22656b;border-color:#22656b;color:#fff}
+ .day-card[aria-pressed=true] .date-weekday{color:#e0f3f4}
+ .day-header{background:#d8e9ec;border-color:#a0bdc7}
+ .timeline-sheet{background:#e3edf2}
+ .route-sheet,.backup-grid .sheet{background:#d8e9e9}
+ .route-visual{background:#c8dfe2;border-color:#b3cdd2}
+ .route-vertex button[aria-pressed=true]{background:#a8cfd3}
+ .check-toolbar{background:#d2e8e7;border-color:#9cbdc3}
+ .checklist-group[open]{background:#e2edf0}
+ .check-add input{background:#f0f6f7}
+ .check-remove{background:#f2edef}
+}
+@media screen and (max-width:570px){
+ .hero-content{padding:12px}
+}
