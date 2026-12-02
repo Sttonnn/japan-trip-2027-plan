@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#0b2039">
 <meta name="description" content="แผนทริปญี่ปุ่นฤดูหนาว 12–17 มกราคม 2027 จากฟูจิถึงโตเกียวและ GALA Yuzawa">
 <title>JAPAN TRIP 2027</title>
-<link rel="stylesheet" href="./app.css?v=editable-checklist">
+<link rel="stylesheet" href="./app.css?v=checklist-focus">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="./data.js" defer></script>
 <script src="./photos.js" defer></script>
-<script src="./app.js?v=editable-checklist" defer></script>
+<script src="./app.js?v=checklist-focus" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap navbar"><a href="#home" class="brand"><span aria-hidden="true">❄</span> JAPAN TRIP <b>2027</b></a><nav aria-label="เมนูหลัก"><a href="#daily">แผนรายวัน</a><a href="#bookings">การจอง</a><a href="#checklist">เช็กลิสต์</a></nav></div></header>
@@ -42,6 +42,7 @@
 <section id="backup" class="section"><div class="section-head"><div><h2>แผนสำรอง</h2><p>ใช้เมื่อสมาชิกตกลงเปลี่ยนแผน หรือกิจกรรมหลักได้รับผลกระทบจากอากาศ</p></div></div><div id="backups" class="backup-grid"></div></section>
 <section id="checklist" class="section"><div class="section-head"><div><h2>เช็กลิสต์ก่อนเดินทาง</h2><p>บันทึกความคืบหน้าในเบราว์เซอร์นี้</p></div></div>
 <div class="check-toolbar sheet"><div class="check-progress"><span id="check-count" role="status" aria-label="ความคืบหน้า"></span><progress id="check-progress" max="56" value="0" aria-label="ความคืบหน้าเช็กลิสต์"></progress></div><label class="filter-checks"><input id="pending-only" type="checkbox"> เฉพาะข้อที่ยังไม่เสร็จ</label></div>
+<button type="button" id="check-focus" class="check-focus" hidden></button>
 <div id="checks" class="checks"></div></section>
 <section id="references" class="section references"><h2>ข้อมูลทางการ</h2><div id="sources"></div><details><summary>เครดิตภาพถ่าย</summary><ul id="credits"></ul></details></section>
 

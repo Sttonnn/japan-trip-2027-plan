@@ -104,6 +104,16 @@ byId('backups').innerHTML=backups.map(([key,description])=>'<article class="shee
   (key==='teamlab'?'teamLab · รอเลือกสาขา':safe(points[key][0])) + '</h3><p>' + safe(description) +
   '</p>' + (key==='teamlab'?link(maps('teamLab Tokyo'),'ค้นหา teamLab ใน Tokyo'):link(maps(points[key][1]),'Google Maps')) + '</article>').join('');
 const checklist = readLocal(checksKey,{'0-1':true});
+const checklistIcons = [
+  '<path d="M3 19v-8m18 8v-8M3 16h18M5 11V6h14v5M5 11h14a2 2 0 0 1 2 2v3H3v-3a2 2 0 0 1 2-2Zm3 0V9m8 2V9"/>',
+  '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14m-9 7-3 4m7-4 3 4M9 14h.01M15 14h.01"/>',
+  '<path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4Zm8 1v2m0 2v2m0 2v2"/>',
+  '<path d="M4 4v8m3-8v8m3-8v5a3 3 0 0 1-6 0m3 3v8M18 4c-2 1-3 4-3 7v3h4m0-10v16"/>',
+  '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
+  '<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4h6v3m-6 3v7m6-7v7"/>',
+  '<circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'
+];
+const categoryIcon = index => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'+checklistIcons[index]+'</svg>';
 const editsKey = 'japan-trip-27-checklist-edits';
 const savedEdits = readLocal(editsKey,{});
 const hiddenDefaults = new Set(Array.isArray(savedEdits.hidden) ? savedEdits.hidden : []);
@@ -116,7 +126,7 @@ const groups = checkGroups.map((group,index)=>({
   defaults:group.items.map((title,position)=>({id:index+'-'+position,title}))
 }));
 checksPanel.innerHTML=groups.map((group,index)=>
-  '<details class="sheet checklist-group" data-group="'+index+'"'+(index===0?' open':'')+'><summary><span><strong>'+
+  '<details class="sheet checklist-group" data-group="'+index+'"'+(index===0?' open':'')+'><summary><span class="check-icon">'+categoryIcon(index)+'</span><span class="check-group-title"><strong>'+
   safe(group.title)+'</strong><small>กำหนด '+safe(group.due)+'</small></span><span class="group-count"></span></summary>'+
   '<div class="check-items"></div><form class="check-add"><label class="visually-hidden" for="new-check-'+index+
   '">รายการใหม่ในหมวด'+safe(group.title)+'</label><input id="new-check-'+index+
@@ -142,11 +152,19 @@ checkSections.forEach((section,index)=>renderCheckItems(index,section));
 function countChecks(){
   let completed=0;
   let total=0;
+  let nextGroup;
   for (const section of checkSections){
     const inputs=[...section.querySelectorAll('[data-check]')];
     const checked=inputs.filter(input=>input.checked).length;
+    const complete=inputs.length>0 && checked===inputs.length;
     section.querySelector('.group-count').textContent=checked+'/'+inputs.length;
-    for (const input of inputs) input.closest('.check-row').hidden=pendingOnly.checked && input.checked;
+    section.classList.toggle('is-complete',complete);
+    if (checked<inputs.length && nextGroup===undefined) nextGroup=Number(section.dataset.group);
+    for (const input of inputs) {
+      const row=input.closest('.check-row');
+      row.hidden=pendingOnly.checked && input.checked;
+      row.classList.toggle('is-done',input.checked);
+    }
     const empty=section.querySelector('.check-empty');
     empty.hidden=inputs.length>0 && (!pendingOnly.checked || checked<inputs.length);
     empty.textContent=inputs.length ? 'ทำครบทุกข้อในหมวดนี้แล้ว' : 'ยังไม่มีรายการในหมวดนี้';
@@ -157,6 +175,13 @@ function countChecks(){
   const progress=byId('check-progress');
   progress.max=total || 1;
   progress.value=completed;
+  checkSections.forEach((section,index)=>section.classList.toggle('next-group',index===nextGroup));
+  const focusButton=byId('check-focus');
+  focusButton.hidden=nextGroup===undefined;
+  if (nextGroup!==undefined) {
+    focusButton.dataset.group=nextGroup;
+    focusButton.textContent='โฟกัสต่อ · '+groups[nextGroup].title;
+  }
 }
 
 function saveChecklistEdits(){
@@ -172,6 +197,13 @@ function announceEdit(section,message){
   });
 }
 
+byId('check-focus').addEventListener('click',event=>{
+  const section=checkSections[Number(event.currentTarget.dataset.group)];
+  if(!section)return;
+  section.open=true;
+  section.querySelector('.check-row:not(.is-done) [data-check]')?.focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
+});
 pendingOnly.addEventListener('change',countChecks);
 checksPanel.addEventListener('change',event=>{
   const id=event.target.dataset.check;
