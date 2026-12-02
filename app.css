@@ -308,3 +308,42 @@ h1{font-size:clamp(3rem,7vw,6rem);line-height:.98;letter-spacing:-.067em}
  .check-row{padding-inline:2px}
 }
 @media print{.check-focus{display:none!important}}
+
+.home-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(288px,1fr);gap:12px;margin-top:16px}
+.home-grid .hero{margin:0;min-height:374px}
+.home-grid h1{font-size:clamp(3.2rem,6.7vw,6rem)}
+.home-check{display:flex;flex-direction:column;justify-content:center;padding:25px 27px;border-radius:19px;background:#102844;color:#fff;min-width:0}
+.home-check-title{display:flex;gap:9px;align-items:center;margin-bottom:13px}
+.home-check-title svg{width:29px;height:29px;background:#284e72;padding:4px;border-radius:7px;flex:none}
+.home-check-title h2{font-size:1.15rem}
+.home-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.home-summary strong{font:800 clamp(2.65rem,5vw,4rem)/1 var(--display);letter-spacing:-.075em}
+.home-summary span,.home-next span{color:#c5daf0;font-size:.88rem}
+.home-check progress{width:100%;margin-top:10px;height:9px;border:0;border-radius:9px;overflow:hidden;color:#a0d9ff;background:#39556f}
+.home-check progress::-webkit-progress-bar{background:#39556f}
+.home-check progress::-webkit-progress-value{background:#a0d9ff}
+.home-check progress::-moz-progress-bar{background:#a0d9ff}
+.home-next{padding:9px 0;margin:9px 0;border-top:1px solid #ffffff27}
+.home-next p{font-weight:600;overflow-wrap:anywhere}
+.home-check .button{align-self:start;color:#102844;background:#eaf5ff}
+@media(max-width:760px){
+ .home-grid{grid-template-columns:1fr}
+ .home-grid .hero{min-height:300px}
+ .home-check{padding:16px 19px}
+ .home-check-title{margin-bottom:7px}
+}
+@media(max-width:480px){
+ .home-grid{margin-top:9px;gap:8px}
+ .home-grid .hero{min-height:226px}
+ .home-grid h1{font-size:clamp(2.65rem,10.5vw,3.8rem)}
+ .home-grid .hero-actions{margin-top:13px}
+ .home-check{border-radius:14px;padding:12px 14px}
+ .home-summary strong{font-size:2.05rem}
+ .home-next{margin:6px 0;padding:5px 0}
+}
+@media print{
+ .home-grid{display:block;margin:0}
+ .home-grid .hero{min-height:0}
+ .home-grid h1{font-size:25pt}
+ .home-check{display:none}
+}

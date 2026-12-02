@@ -6,21 +6,30 @@
 <meta name="theme-color" content="#0b2039">
 <meta name="description" content="แผนทริปญี่ปุ่นฤดูหนาว 12–17 มกราคม 2027 จากฟูจิถึงโตเกียวและ GALA Yuzawa">
 <title>JAPAN TRIP 2027</title>
-<link rel="stylesheet" href="./app.css?v=checklist-focus">
+<link rel="stylesheet" href="./app.css?v=trip-dashboard">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="./data.js" defer></script>
 <script src="./photos.js" defer></script>
-<script src="./app.js?v=checklist-focus" defer></script>
+<script src="./app.js?v=trip-dashboard" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap navbar"><a href="#home" class="brand"><span aria-hidden="true">❄</span> JAPAN TRIP <b>2027</b></a><nav aria-label="เมนูหลัก"><a href="#daily">แผนรายวัน</a><a href="#bookings">การจอง</a><a href="#checklist">เช็กลิสต์</a></nav></div></header>
 <main class="wrap" id="home">
+<div class="home-grid">
 <section class="hero" aria-labelledby="trip-title">
 <div class="hero-photo" id="hero-photo"></div>
 <div class="hero-content"><p class="eyebrow">12–17 JANUARY 2027</p><h1 id="trip-title">Japan Trip<br><em>2027</em></h1><p>จากฟูจิ สู่โตเกียวและหิมะที่ยูซาวะ</p><div class="hero-actions"><a class="button solid" href="#daily">เปิดแผนรายวัน</a><button class="button glass" id="share" type="button">แชร์แผน</button><button class="button glass" id="print" type="button">พิมพ์แผน</button></div><span id="share-status" role="status"></span></div>
 </section>
+<section class="home-check" aria-labelledby="home-check-title">
+ <div class="home-check-title"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1m-6 8 2 2 4-4"/></svg><h2 id="home-check-title">เตรียมตัวก่อนบิน</h2></div>
+ <div class="home-summary"><strong id="home-check-count">1/56</strong><span>รายการเสร็จแล้ว</span></div>
+ <progress id="home-check-progress" max="56" value="1" aria-label="ความคืบหน้าก่อนเดินทาง"></progress>
+ <div class="home-next"><span id="home-next-group"></span><p id="home-next-item"></p></div>
+ <a class="button" href="#checklist">เปิดเช็กลิสต์</a>
+</section>
+</div>
 <div class="overview">
  <div><small>วันเดินทาง</small><strong>12–17 ม.ค. 2027</strong></div>
  <div><small>ระยะเวลา</small><strong>6 วัน · โรงแรม 4 คืน</strong></div>
