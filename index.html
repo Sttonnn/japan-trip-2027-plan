@@ -6,20 +6,20 @@
 <meta name="theme-color" content="#0b2039">
 <meta name="description" content="แผนทริปญี่ปุ่นฤดูหนาว 12–17 มกราคม 2027 จากฟูจิถึงโตเกียวและ GALA Yuzawa">
 <title>JAPAN TRIP 2027</title>
-<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./app.css?v=winter-layout">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="./data.js" defer></script>
 <script src="./photos.js" defer></script>
-<script src="./app.js" defer></script>
+<script src="./app.js?v=winter-layout" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap navbar"><a href="#home" class="brand"><span aria-hidden="true">❄</span> JAPAN TRIP <b>2027</b></a><nav aria-label="เมนูหลัก"><a href="#daily">แผนรายวัน</a><a href="#bookings">การจอง</a><a href="#checklist">เตรียมตัว</a></nav></div></header>
+<header class="top"><div class="wrap navbar"><a href="#home" class="brand"><span aria-hidden="true">❄</span> JAPAN TRIP <b>2027</b></a><nav aria-label="เมนูหลัก"><a href="#daily">แผนรายวัน</a><a href="#bookings">การจอง</a><a href="#checklist">เช็กลิสต์</a></nav></div></header>
 <main class="wrap" id="home">
 <section class="hero" aria-labelledby="trip-title">
 <div class="hero-photo" id="hero-photo"></div>
-<div class="hero-content"><p class="eyebrow"><span></span> 12–17 JANUARY 2027</p><h1 id="trip-title">JAPAN<br>TRIP <em>2027</em></h1><p>จากฟูจิ สู่โตเกียวและหิมะที่ยูซาวะ</p><div class="hero-actions"><a class="button solid" href="#daily">ดูไทม์ไลน์</a><button class="button glass" id="share" type="button">แชร์แผน</button><button class="button glass" id="print" type="button">พิมพ์แผน</button></div><span id="share-status" role="status"></span></div>
+<div class="hero-content"><p class="eyebrow">12–17 JANUARY 2027</p><h1 id="trip-title">Japan Trip<br><em>2027</em></h1><p>จากฟูจิ สู่โตเกียวและหิมะที่ยูซาวะ</p><div class="hero-actions"><a class="button solid" href="#daily">เปิดแผนรายวัน</a><button class="button glass" id="share" type="button">แชร์แผน</button><button class="button glass" id="print" type="button">พิมพ์แผน</button></div><span id="share-status" role="status"></span></div>
 </section>
 <div class="overview">
  <div><small>วันเดินทาง</small><strong>12–17 ม.ค. 2027</strong></div>
@@ -27,7 +27,7 @@
  <div><small>ปลายทางหลัก</small><strong>ฟูจิ · โตเกียว · ยูซาวะ</strong></div>
 </div>
 <section id="daily" class="section">
-<div class="section-head"><div><h2>แผนเที่ยวรายวัน</h2><p>เวลาในแผนเป็นเวลาท้องถิ่น</p></div></div>
+<div class="section-head"><div><h2>แผนเที่ยวรายวัน</h2><p>เลือกวันเพื่อดูไทม์ไลน์และเส้นทาง · เวลาท้องถิ่น</p></div></div>
 <div id="day-picker" class="day-grid" aria-label="เลือกวันเดินทาง"></div>
 <article id="day-panel" class="day-panel"></article>
 </section>
@@ -40,7 +40,9 @@
  <article class="sheet"><span class="state pending">ต้องตรวจการพักต่อเนื่อง</span><h3>Hotel LiVEMAX Ueno-Ekimae</h3><p>แผนใหม่ <strong>14–17 ม.ค.</strong> · เพิ่มคืน 14 ม.ค. และยืนยันว่าจองครบทุกคืนตามแผน</p><p>4-12-2 Higashi-Ueno, Taito, Tokyo</p><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+LiVEMAX+Ueno+Ekimae+4-12-2+Higashi-Ueno" target="_blank" rel="noopener">Google Maps</a></article>
 </div></section>
 <section id="backup" class="section"><div class="section-head"><div><h2>แผนสำรอง</h2><p>ใช้เมื่อสมาชิกตกลงเปลี่ยนแผน หรือกิจกรรมหลักได้รับผลกระทบจากอากาศ</p></div></div><div id="backups" class="backup-grid"></div></section>
-<section id="checklist" class="section"><div class="section-head"><div><h2>การจองและเตรียมตัว</h2><p>เช็กลิสต์นี้บันทึกในเบราว์เซอร์</p></div><span id="check-count" class="state" role="status" aria-label="ความคืบหน้า"></span></div><div id="checks" class="checks"></div></section>
+<section id="checklist" class="section"><div class="section-head"><div><h2>เช็กลิสต์ก่อนเดินทาง</h2><p>บันทึกความคืบหน้าในเบราว์เซอร์นี้</p></div></div>
+<div class="check-toolbar sheet"><div class="check-progress"><span id="check-count" role="status" aria-label="ความคืบหน้า"></span><progress id="check-progress" max="56" value="0" aria-label="ความคืบหน้าเช็กลิสต์"></progress></div><label class="filter-checks"><input id="pending-only" type="checkbox"> เฉพาะข้อที่ยังไม่เสร็จ</label></div>
+<div id="checks" class="checks"></div></section>
 <section id="references" class="section references"><h2>ข้อมูลทางการ</h2><div id="sources"></div><details><summary>เครดิตภาพถ่าย</summary><ul id="credits"></ul></details></section>
 
 </main>

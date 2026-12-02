@@ -181,3 +181,79 @@ h1 em{font-style:normal;color:#b9d7f2}
 .checklist-group{margin:0}
 .checklist-group legend{padding:0 6px;font-size:1.08rem;font-weight:700}
 .check-due{font-size:.9rem;margin-bottom:5px}
+
+/* Trip dashboard */
+:root{--paper:#eef3f8;--navy:#102844;--ink:#142e49;--muted:#455c73;--line:#d4e0ec;--radius:16px}
+body{background:linear-gradient(#e6eef7,#f4f7fa 680px)}
+.top{position:sticky;top:0;z-index:5;background:#f9fcff;border-color:#d9e5f0}
+.navbar{min-height:58px}
+#home,.section,#day-route{scroll-margin-top:76px}
+.hero{min-height:390px;border-radius:19px;margin-top:16px}
+.hero-content{padding:33px 43px}
+h1{font-size:clamp(3rem,7vw,6rem);line-height:.98;letter-spacing:-.067em}
+.hero-photo img{object-position:62% 47%}
+.overview{box-shadow:0 6px 24px #17335409}
+.day-grid{gap:7px}
+.day-card{padding:8px 10px 7px;border-radius:10px;min-height:77px}
+.day-card strong,.day-card small{padding:0}
+.day-card .date-weekday{display:block;font-size:.84rem;color:var(--muted)}
+.day-card[aria-pressed=true] .date-weekday{color:#d0e3f7}
+.day-card:not([aria-pressed=true]):hover{border-color:#6c9cc4;background:#f0f7ff}
+.day-card strong{font-size:1.12rem;line-height:1.3}
+.day-card small{margin-top:2px}
+.day-header{background:white}
+.day-head-copy{display:flex;flex-direction:column;align-items:start;justify-content:center}
+.day-head-copy p+p{margin-top:3px}
+.day-subhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.timeline-sheet,.route-sheet{box-shadow:0 5px 16px #172e4608}
+.timeline-sheet .timeline li{position:relative;padding:11px 0;gap:10px}
+.timeline-sheet time{color:#234e78}
+.story .text-link{font-size:.84rem;display:inline-block;margin-top:3px}
+.event-gallery{margin-top:3px}
+.event-gallery summary{font-size:.84rem;color:#315d86;cursor:pointer;width:max-content}
+.event-photos img{height:165px}
+.route-visual{max-height:360px}
+.route-vertex button{min-height:38px}
+.check-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:13px}
+.check-progress{flex:1;max-width:470px;min-width:0}
+.check-progress span{font-weight:700;color:var(--navy);font-size:1.1rem}
+.check-progress progress{display:block;width:100%;height:9px;accent-color:#17649d;margin-top:5px}
+.filter-checks{display:flex;align-items:center;gap:5px;font-size:.9rem}
+.filter-checks input{accent-color:#17649d}
+.checklist-group{padding:0 16px}
+.checklist-group summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:12px 0}
+.checklist-group summary::-webkit-details-marker{display:none}
+.checklist-group summary small{display:block;color:var(--muted)}
+.group-count{flex:none;background:#e7f0f9;color:#214c72;padding:2px 8px;border-radius:20px;font-weight:700}
+.group-count::after{content:" ＋";font-weight:600}
+.checklist-group[open] .group-count::after{content:" −"}
+.check-items{border-top:1px solid var(--line);padding-bottom:6px}
+.check-items :checked+span{color:var(--muted)}
+.checks label[hidden],.checklist-group[hidden]{display:none}
+@media(max-width:780px){
+ .hero{min-height:315px}
+ .hero-content{padding:25px 23px}
+ .day-card{min-height:67px}
+}
+@media(max-width:480px){
+ .hero{min-height:280px;margin-top:9px}
+ .hero-content{padding:19px 14px}
+ .overview{margin-top:8px}
+ .day-card{padding:5px 7px}
+ .day-card strong{font-size:1rem}
+ .day-header{min-height:0}
+ .day-media{min-height:101px}
+ .timeline-sheet .timeline li{grid-template-columns:83px minmax(0,1fr);gap:6px}
+ .timeline-sheet time{font-size:.84rem}
+ .timeline-sheet .story strong{font-size:.96rem}
+ .check-toolbar{gap:9px}
+ .filter-checks{font-size:.83rem}
+ .checklist-group{padding:0 10px}
+}
+@media print{
+ body{background:white}
+ .hero{min-height:0}
+ .hero-content{padding:0}
+ .check-toolbar{display:none}
+ .checklist-group .check-items{display:block!important}
+}

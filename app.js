@@ -26,7 +26,7 @@ function figure(key, eager=false, cls='') {
 }
 if (photos.winter) byId('hero-photo').innerHTML = image('winter',true);
 byId('day-picker').innerHTML = days.map(day=>'<button type="button" class="day-card" data-date="' + day.d +
-  '" aria-pressed="false">' + image(day.cover) + '<strong>' + day.d + ' ม.ค.</strong><small>' + safe(day.name) + '</small></button>').join('');
+  '" aria-pressed="false"><span class="date-weekday">' + safe(day.weekday) + '</span><strong>' + day.d + ' ม.ค.</strong><small>' + safe(day.name) + '</small></button>').join('');
 byId('day-picker').addEventListener('click',event=>{
   const day = findDay(event.target.closest('[data-date]')?.dataset.date);
   if (!day) return;
@@ -48,7 +48,7 @@ function eventRows(day, print = false) {
     return '<li><time>' + safe(time) + '</time><div class="story"><strong>' + safe(title) + '</strong>' +
       (description ? '<p class="muted">' + safe(description) + '</p>' : '') + (print ? '' :
       locations.map(key=>link(maps(points[key][1]),'Google Maps · ' + points[key][0])).join('') +
-      (images.length ? '<div class="event-photos">' + images.map(key=>figure(key)).join('') + '</div>' : '')) + '</div></li>';
+      (images.length ? '<details class="event-gallery"><summary>ดูภาพสถานที่</summary><div class="event-photos">' + images.map(key=>figure(key)).join('') + '</div></details>' : '')) + '</div></li>';
   }).join('');
 }
 
@@ -69,7 +69,7 @@ function routeCard(day) {
       '" aria-pressed="false">' + safe(points[key][0]) + '</button></li>';
   }).join('');
   const keys = new Set(day.routes.map(item=>item[1]).concat((day.local ?? []).map(item=>item[1])).filter(Boolean));
-  return '<section class="sheet"><h3>แผนผังเส้นทาง</h3><p class="muted">แสดงลำดับจุดแวะตาม Master Plan ระยะและเวลาเป็นค่าประมาณ แผนผังไม่มีมาตราส่วน</p><div class="route-legend">' +
+  return '<section class="sheet route-sheet" id="day-route"><h3>เส้นทางวันนี้</h3><p class="muted">แสดงลำดับจุดแวะตาม Master Plan ระยะและเวลาเป็นค่าประมาณ แผนผังไม่มีมาตราส่วน</p><div class="route-legend">' +
     [...keys].map(key=>'<span style="--mode:' + modes[key][1] +'">' + modes[key][0] + '</span>').join('') +
     '</div><div class="route-visual"><ol class="route-stops">' + rows + '</ol>' +
     (day.local ?? []).map(([title,mode,key])=>'<div class="route-leg" style="--mode:' + modes[mode][1] +'">' + safe(title) +
@@ -91,8 +91,8 @@ function renderDay() {
   byId('day-panel').innerHTML = '<div class="day-header"><div class="day-head-copy"><p class="eyebrow">' + active.tag +
     '</p><h3>' + active.title + '</h3><p>' + active.intro + '</p><p><strong>ที่พัก</strong> ' + active.stay +
     '</p><span class="state">' + state + '</span></div>' + figure(active.cover,true,'day-media') +
-    '</div><div class="day-content"><section class="sheet"><h3>ไทม์ไลน์ · ' + active.d +
-    ' ม.ค.</h3><ol class="timeline">' + eventRows(active) + '</ol></section><div class="aside">' + routeCard(active) + '</div></div>';
+    '</div><div class="day-content"><section class="sheet timeline-sheet"><div class="day-subhead"><h3>ไทม์ไลน์ · ' + active.d +
+    ' ม.ค.</h3><a class="text-link" href="#day-route">ดูเส้นทาง</a></div><ol class="timeline">' + eventRows(active) + '</ol></section><div class="aside">' + routeCard(active) + '</div></div>';
   selectRoute(0);
 }
 byId('day-panel').addEventListener('click',event=>{
@@ -105,19 +105,31 @@ byId('backups').innerHTML=backups.map(([key,description])=>'<article class="shee
   '</p>' + (key==='teamlab'?link(maps('teamLab Tokyo'),'ค้นหา teamLab ใน Tokyo'):link(maps(points[key][1]),'Google Maps')) + '</article>').join('');
 const checklist = readLocal(checksKey,{'0-1':true});
 const totalChecks = checkGroups.reduce((total,group)=>total+group.items.length,0);
+const pendingOnly = byId('pending-only');
 byId('checks').innerHTML=checkGroups.map((group,groupIndex)=>{
   const rows=group.items.map((item,itemIndex)=>{
     const id=groupIndex+'-'+itemIndex;
     return '<label><input type="checkbox" data-check="'+id+'" '+(checklist[id]?'checked':'')+
       '><span>'+safe(item)+'</span></label>';
   }).join('');
-  return '<fieldset class="sheet checklist-group"><legend>'+safe(group.title)+'</legend>'+
-    '<p class="check-due">กำหนด '+safe(group.due)+'</p>'+rows+'</fieldset>';
+  return '<details class="sheet checklist-group"'+(groupIndex===0?' open':'')+'><summary><span><strong>'+
+    safe(group.title)+'</strong><small>กำหนด '+safe(group.due)+'</small></span><span class="group-count"></span></summary>'+
+    '<div class="check-items">'+rows+'</div></details>';
 }).join('');
 function countChecks(){
-  const checked=byId('checks').querySelectorAll('input:checked').length;
-  byId('check-count').textContent=checked+'/'+totalChecks;
+  let completed = 0;
+  for (const section of byId('checks').querySelectorAll('.checklist-group')) {
+    const inputs = [...section.querySelectorAll('input')];
+    const checked = inputs.filter(input=>input.checked).length;
+    section.querySelector('.group-count').textContent=checked+'/'+inputs.length;
+    section.hidden = pendingOnly.checked && checked===inputs.length;
+    for (const input of inputs) input.closest('label').hidden = pendingOnly.checked && input.checked;
+    completed += checked;
+  }
+  byId('check-count').textContent=completed+'/'+totalChecks;
+  byId('check-progress').value=completed;
 }
+pendingOnly.addEventListener('change',countChecks);
 byId('checks').addEventListener('change',event=>{
   const id=event.target.dataset.check;
   if(id===undefined)return;
