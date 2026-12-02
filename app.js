@@ -5,7 +5,7 @@ const link = (href, label) => '<a class="text-link" target="_blank" rel="noopene
 const findDay = key => days.find(day => day.d === Number(key));
 const hashDay = () => findDay(location.hash.match(/^#day-(\d+)$/)?.[1]);
 let active = hashDay() || days[1];
-const checksKey = 'japan-trip-27-checklist';
+const checksKey = 'japan-trip-27-checklist-v2';
 
 function readLocal(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -103,14 +103,25 @@ byId('day-panel').addEventListener('click',event=>{
 byId('backups').innerHTML=backups.map(([key,description])=>'<article class="sheet">'+figure(key)+'<h3>' +
   (key==='teamlab'?'teamLab · รอเลือกสาขา':safe(points[key][0])) + '</h3><p>' + safe(description) +
   '</p>' + (key==='teamlab'?link(maps('teamLab Tokyo'),'ค้นหา teamLab ใน Tokyo'):link(maps(points[key][1]),'Google Maps')) + '</article>').join('');
-const checklist = readLocal(checksKey,{});
-byId('checks').innerHTML=checks.map((item,index)=>'<label><input type="checkbox" data-check="'+index+'" ' +
-  (checklist[index]?'checked':'')+'><span>'+safe(item)+'</span></label>').join('');
-function countChecks(){byId('check-count').textContent=Object.values(checklist).filter(Boolean).length+'/'+checks.length;}
+const checklist = readLocal(checksKey,{'0-1':true});
+const totalChecks = checkGroups.reduce((total,group)=>total+group.items.length,0);
+byId('checks').innerHTML=checkGroups.map((group,groupIndex)=>{
+  const rows=group.items.map((item,itemIndex)=>{
+    const id=groupIndex+'-'+itemIndex;
+    return '<label><input type="checkbox" data-check="'+id+'" '+(checklist[id]?'checked':'')+
+      '><span>'+safe(item)+'</span></label>';
+  }).join('');
+  return '<fieldset class="sheet checklist-group"><legend>'+safe(group.title)+'</legend>'+
+    '<p class="check-due">กำหนด '+safe(group.due)+'</p>'+rows+'</fieldset>';
+}).join('');
+function countChecks(){
+  const checked=byId('checks').querySelectorAll('input:checked').length;
+  byId('check-count').textContent=checked+'/'+totalChecks;
+}
 byId('checks').addEventListener('change',event=>{
-  const index=event.target.dataset.check;
-  if(index===undefined)return;
-  checklist[index]=event.target.checked;
+  const id=event.target.dataset.check;
+  if(id===undefined)return;
+  checklist[id]=event.target.checked;
   writeLocal(checksKey,checklist);
   countChecks();
 });

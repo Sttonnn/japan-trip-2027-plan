@@ -177,3 +177,7 @@ h1 em{font-style:normal;color:#b9d7f2}
  .section{margin-top:16px}
  .sheet{break-inside:avoid}
 }
+.checks{display:grid;gap:14px}
+.checklist-group{margin:0}
+.checklist-group legend{padding:0 6px;font-size:1.08rem;font-weight:700}
+.check-due{font-size:.9rem;margin-bottom:5px}
