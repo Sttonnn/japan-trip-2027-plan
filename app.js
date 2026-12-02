@@ -24,9 +24,11 @@ function figure(key, eager=false, cls='') {
   return '<figure class="' + cls + '">' + image(key,eager) + (meta ? '<a class="photo-credit" href="' +
     safe(meta[2]) + '" target="_blank" rel="noopener">' + (key==='hoto'?'ภาพตัวอย่างอาหาร · เครดิต':'เครดิตภาพ') + '</a>' : '') + '</figure>';
 }
-if (photos.winter) byId('hero-photo').innerHTML = image('winter',true);
+if (photos.winter) byId('hero-photo').innerHTML = image('winter',true) +
+  '<figcaption>ทะเลสาบคาวากุจิโกะ <a href="'+safe(photos.winter[2])+'" target="_blank" rel="noopener">เครดิตภาพ</a></figcaption>';
 byId('day-picker').innerHTML = days.map(day=>'<button type="button" class="day-card" data-date="' + day.d +
-  '" aria-pressed="false"><span class="date-weekday">' + safe(day.weekday) + '</span><strong>' + day.d + ' ม.ค.</strong><small>' + safe(day.name) + '</small></button>').join('');
+  '" aria-pressed="false"><span class="day-date"><strong>' + day.d + '</strong><small>ม.ค.</small></span><span class="day-name">'+
+  '<span class="date-weekday">' + safe(day.weekday) + '</span><span>' + safe(day.name) + '</span></span></button>').join('');
 byId('day-picker').addEventListener('click',event=>{
   const day = findDay(event.target.closest('[data-date]')?.dataset.date);
   if (!day) return;
@@ -88,9 +90,9 @@ function selectRoute(index) {
 function renderDay() {
   for (const button of byId('day-picker').querySelectorAll('button')) button.setAttribute('aria-pressed',Number(button.dataset.date)===active.d);
   const state = active.d === 12 ? 'ตามตั๋วเดิม' : 'ผู้จัดยืนยันโปรแกรมแล้ว';
-  byId('day-panel').innerHTML = '<div class="day-header"><div class="day-head-copy"><p class="eyebrow">' + active.tag +
+  byId('day-panel').innerHTML = '<div class="day-header"><div class="day-head-copy"><p class="eyebrow">' + active.d + ' ม.ค. · ' + active.tag +
     '</p><h3>' + active.title + '</h3><p>' + active.intro + '</p><p><strong>ที่พัก</strong> ' + active.stay +
-    '</p><span class="state">' + state + '</span></div>' + figure(active.cover,true,'day-media') +
+    '</p><span class="state">' + state + '</span></div>' + figure(active.d===13 && photos.lawson ? 'lawson' : active.cover,true,'day-media') +
     '</div><div class="day-content"><section class="sheet timeline-sheet"><div class="day-subhead"><h3>ไทม์ไลน์ · ' + active.d +
     ' ม.ค.</h3><a class="text-link" href="#day-route">ดูเส้นทาง</a></div><ol class="timeline">' + eventRows(active) + '</ol></section><div class="aside">' + routeCard(active) + '</div></div>';
   selectRoute(0);
